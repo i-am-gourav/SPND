@@ -1,0 +1,582 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Same Page, New Design — Interactive Comparison Studio</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-studio: #0f1115;
+            --bg-panel: #161a22;
+            --bg-card: #1f242e;
+            --border: #2d3342;
+            --text-main: #f0f2f7;
+            --text-muted: #8b94a5;
+            --accent: #e58b3c;
+            --accent-glow: rgba(229, 139, 60, 0.25);
+            --blue: #4a9eff;
+            --green: #2ecc71;
+            --radius-sm: 6px;
+            --radius-md: 10px;
+            --radius-lg: 16px;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background: var(--bg-studio);
+            color: var(--text-main);
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+        }
+
+        /* --- Top Studio Bar --- */
+        .studio-topbar {
+            background: var(--bg-panel);
+            border-bottom: 1px solid var(--border);
+            padding: 12px 24px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 16px;
+            flex-shrink: 0;
+        }
+
+        .studio-brand {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .studio-brand h1 {
+            font-size: 1.15rem;
+            font-weight: 700;
+            letter-spacing: -0.01em;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .badge-live {
+            background: var(--accent);
+            color: #fff;
+            font-size: 0.72rem;
+            font-weight: 700;
+            padding: 2px 8px;
+            border-radius: 999px;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+
+        /* Controls Groups */
+        .controls-group {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            background: var(--bg-card);
+            padding: 4px;
+            border-radius: var(--radius-md);
+            border: 1px solid var(--border);
+        }
+
+        .ctrl-btn {
+            background: transparent;
+            color: var(--text-muted);
+            border: none;
+            padding: 6px 14px;
+            font-size: 0.82rem;
+            font-weight: 600;
+            border-radius: var(--radius-sm);
+            cursor: pointer;
+            transition: all 0.2s ease;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .ctrl-btn:hover {
+            color: var(--text-main);
+            background: rgba(255, 255, 255, 0.05);
+        }
+
+        .ctrl-btn.active {
+            background: var(--accent);
+            color: #ffffff;
+            box-shadow: 0 2px 8px var(--accent-glow);
+        }
+
+        .action-links {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .external-btn {
+            background: rgba(255, 255, 255, 0.07);
+            color: var(--text-main);
+            border: 1px solid var(--border);
+            padding: 6px 12px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            border-radius: var(--radius-sm);
+            text-decoration: none;
+            transition: all 0.2s ease;
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .external-btn:hover {
+            border-color: var(--accent);
+            color: var(--accent);
+        }
+
+        /* --- Main Work Area --- */
+        .workspace {
+            flex: 1;
+            display: flex;
+            position: relative;
+            overflow: hidden;
+            background: #090a0d;
+        }
+
+        /* Pane Frames */
+        .pane {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            position: relative;
+            border-right: 1px solid var(--border);
+            transition: flex 0.3s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.2s ease;
+            height: 100%;
+        }
+
+        .pane:last-child {
+            border-right: none;
+        }
+
+        .pane-header {
+            background: var(--bg-panel);
+            padding: 8px 16px;
+            border-bottom: 1px solid var(--border);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            font-size: 0.82rem;
+            color: var(--text-muted);
+            font-weight: 600;
+        }
+
+        .pane-tag {
+            padding: 2px 8px;
+            border-radius: 4px;
+            font-size: 0.72rem;
+            font-weight: 700;
+        }
+
+        .tag-before {
+            background: #333a4d;
+            color: #9cb3d9;
+        }
+
+        .tag-after {
+            background: rgba(229, 139, 60, 0.2);
+            color: #f7a863;
+        }
+
+        .iframe-container {
+            flex: 1;
+            width: 100%;
+            height: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            background: #000;
+            padding: 10px;
+        }
+
+        iframe {
+            width: 100%;
+            height: 100%;
+            border: none;
+            background: #fff;
+            border-radius: var(--radius-sm);
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.4);
+            transition: width 0.3s ease, height 0.3s ease;
+        }
+
+        /* Device size overrides */
+        .viewport-mobile iframe {
+            width: 375px !important;
+            height: 667px !important;
+            border-radius: 28px;
+            box-shadow: 0 0 0 10px #222, 0 20px 40px rgba(0,0,0,0.8);
+        }
+
+        .viewport-tablet iframe {
+            width: 768px !important;
+            height: 90% !important;
+            border-radius: 16px;
+            box-shadow: 0 0 0 8px #222, 0 20px 40px rgba(0,0,0,0.8);
+        }
+
+        /* Bottom Inspection Drawer */
+        .studio-footer {
+            background: var(--bg-panel);
+            border-top: 1px solid var(--border);
+            padding: 12px 24px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            font-size: 0.82rem;
+            color: var(--text-muted);
+            flex-shrink: 0;
+        }
+
+        .stats-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            padding: 4px 10px;
+            border-radius: var(--radius-sm);
+            color: var(--text-main);
+        }
+
+        .metric-highlight {
+            color: var(--green);
+            font-weight: 700;
+        }
+
+        /* Modal Inspector */
+        .modal-inspect {
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            background: var(--bg-panel);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-lg);
+            padding: 28px;
+            width: 90%;
+            max-width: 780px;
+            max-height: 85vh;
+            overflow-y: auto;
+            z-index: 2000;
+            box-shadow: 0 24px 60px rgba(0, 0, 0, 0.8);
+            display: none;
+        }
+
+        .modal-inspect.active {
+            display: block;
+        }
+
+        .modal-overlay-bg {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.7);
+            backdrop-filter: blur(4px);
+            z-index: 1999;
+            display: none;
+        }
+
+        .modal-overlay-bg.active {
+            display: block;
+        }
+
+        .compare-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 16px;
+            font-size: 0.88rem;
+        }
+
+        .compare-table th, .compare-table td {
+            padding: 12px 14px;
+            border-bottom: 1px solid var(--border);
+            text-align: left;
+        }
+
+        .compare-table th {
+            background: var(--bg-card);
+            color: var(--text-main);
+        }
+
+        .close-inspect-btn {
+            float: right;
+            background: transparent;
+            border: none;
+            color: var(--text-muted);
+            font-size: 1.4rem;
+            cursor: pointer;
+        }
+
+        .close-inspect-btn:hover {
+            color: var(--text-main);
+        }
+
+        @media (max-width: 900px) {
+            .workspace {
+                flex-direction: column;
+            }
+            .pane {
+                border-right: none;
+                border-bottom: 1px solid var(--border);
+            }
+            .studio-topbar {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Studio Top Bar -->
+    <header class="studio-topbar">
+        <div class="studio-brand">
+            <h1>Same Page, New Design</h1>
+            <span class="badge-live">Interactive Studio</span>
+        </div>
+
+        <!-- Layout Mode Switcher -->
+        <div class="controls-group">
+            <button class="ctrl-btn active" id="btnSideBySide" type="button" title="Side-by-side comparison">
+                ◫ Side-by-Side
+            </button>
+            <button class="ctrl-btn" id="btnOnlyBefore" type="button" title="Inspect Plain version only">
+                ◧ Plain (Before)
+            </button>
+            <button class="ctrl-btn" id="btnOnlyAfter" type="button" title="Inspect Redesigned version only">
+                ◨ Redesigned (After)
+            </button>
+        </div>
+
+        <!-- Device Responsive Simulator -->
+        <div class="controls-group">
+            <button class="ctrl-btn active" id="btnDevDesktop" type="button" title="Desktop view">🖥️ Desktop</button>
+            <button class="ctrl-btn" id="btnDevTablet" type="button" title="Tablet view (768px)">📱 Tablet</button>
+            <button class="ctrl-btn" id="btnDevMobile" type="button" title="Mobile view (375px)">📲 Mobile</button>
+        </div>
+
+        <!-- Direct Actions -->
+        <div class="action-links">
+            <button class="ctrl-btn" id="openAuditBtn" type="button" style="background: var(--accent); color: #fff;">
+                📊 View Design Audit
+            </button>
+            <a href="before.html" target="_blank" class="external-btn">Open Before ↗</a>
+            <a href="after.html" target="_blank" class="external-btn">Open After ↗</a>
+        </div>
+    </header>
+
+    <!-- Main Comparison Workspace -->
+    <main class="workspace" id="workspaceContainer">
+        
+        <!-- Left Pane: Plain Before -->
+        <div class="pane" id="paneBefore">
+            <div class="pane-header">
+                <div>
+                    <span class="pane-tag tag-before">BEFORE</span>
+                    <strong style="margin-left: 6px; color: var(--text-main);">before.html</strong>
+                </div>
+                <span>Raw HTML • Minimal CSS • System Fonts</span>
+            </div>
+            <div class="iframe-container" id="containerBefore">
+                <iframe src="before.html" id="frameBefore" title="Before Design Preview"></iframe>
+            </div>
+        </div>
+
+        <!-- Right Pane: Redesigned After -->
+        <div class="pane" id="paneAfter">
+            <div class="pane-header">
+                <div>
+                    <span class="pane-tag tag-after">AFTER</span>
+                    <strong style="margin-left: 6px; color: var(--text-main);">after.html</strong>
+                </div>
+                <span>Editorial Type • Design System • Responsive Cards • Interactive</span>
+            </div>
+            <div class="iframe-container" id="containerAfter">
+                <iframe src="after.html" id="frameAfter" title="After Design Preview"></iframe>
+            </div>
+        </div>
+
+    </main>
+
+    <!-- Studio Footer Bar -->
+    <footer class="studio-footer">
+        <div style="display: flex; gap: 12px; align-items: center; flex-wrap: wrap;">
+            <div class="stats-pill">
+                <span>Content Parity:</span>
+                <span class="metric-highlight">100% Identical Words & Labels</span>
+            </div>
+            <div class="stats-pill">
+                <span>Interactive Elements:</span>
+                <span style="color: var(--accent); font-weight: 600;">Search, Filters, Booking, Pickup, Dark Mode</span>
+            </div>
+            <div class="stats-pill">
+                <span>Design System:</span>
+                <span style="color: var(--blue); font-weight: 600;">Playfair + Plus Jakarta Sans + CSS Variables</span>
+            </div>
+        </div>
+        <div>
+            <span>Use the controls above to test responsiveness and flip views.</span>
+        </div>
+    </footer>
+
+    <!-- Design Audit Inspector Modal -->
+    <div class="modal-overlay-bg" id="modalBg"></div>
+    <div class="modal-inspect" id="auditModal">
+        <button class="close-inspect-btn" id="closeAuditBtn">&times;</button>
+        <h2 style="font-family: 'Playfair Display', serif; font-size: 1.6rem; margin-bottom: 8px; color: var(--text-main);">
+            Design Audit: Plain vs. Redesigned
+        </h2>
+        <p style="color: var(--text-muted); font-size: 0.9rem; margin-bottom: 20px;">
+            A detailed technical breakdown of how applying a professional frontend UI/UX skillset transforms raw content without changing a single word.
+        </p>
+
+        <table class="compare-table">
+            <thead>
+                <tr>
+                    <th>Design Dimension</th>
+                    <th>Plain (before.html)</th>
+                    <th>Redesigned (after.html)</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td><strong>Typography</strong></td>
+                    <td style="color: var(--text-muted);">Default browser sans-serif (Arial), raw weights, flat reading rhythm.</td>
+                    <td style="color: #6ee7b7;">Curated pairing: <em>Playfair Display</em> (editorial elegance) + <em>Plus Jakarta Sans</em> (geometric clarity).</td>
+                </tr>
+                <tr>
+                    <td><strong>Color & Atmosphere</strong></td>
+                    <td style="color: var(--text-muted);">Generic `#eee`, `#ddd`, harsh `#ccc` borders, default blue hyperlinks.</td>
+                    <td style="color: #6ee7b7;">Cohesive artisanal palette: roasted espresso (`#3b2219`), amber caramel (`#c47c3e`), warm cream background (`#fbf9f6`), plus Dark Mode support.</td>
+                </tr>
+                <tr>
+                    <td><strong>Layout & Spacing</strong></td>
+                    <td style="color: var(--text-muted);">Monolithic full-width block stack, 10–20px margins, cramped line-height.</td>
+                    <td style="color: #6ee7b7;">Rhythmic 8pt grid scale, generous whitespace, multi-column CSS Grid & Flexbox cards with subtle elevations.</td>
+                </tr>
+                <tr>
+                    <td><strong>Data & Menu Presentation</strong></td>
+                    <td style="color: var(--text-muted);">Basic HTML table with default gray cell borders; breaks horizontally on mobile.</td>
+                    <td style="color: #6ee7b7;">Interactive card container with category badges, price highlights, live category filter tabs, real-time search, and mobile-stacked rows.</td>
+                </tr>
+                <tr>
+                    <td><strong>Interactivity & Utility</strong></td>
+                    <td style="color: var(--text-muted);">Static placeholders; non-functional buttons and raw form submit.</td>
+                    <td style="color: #6ee7b7;">Working Table Reservation modal, Online Pickup Order modal, dynamic "Open Now" status, and toast confirmations.</td>
+                </tr>
+                <tr>
+                    <td><strong>Mobile Adaptability</strong></td>
+                    <td style="color: var(--text-muted);">Unresponsive fixed elements, horizontal scroll overflow.</td>
+                    <td style="color: #6ee7b7;">Fluid clamp() typography, mobile-first collapsible tables, touch-friendly hit areas, and floating navigation dock.</td>
+                </tr>
+            </tbody>
+        </table>
+
+        <div style="margin-top: 24px; text-align: right;">
+            <button class="ctrl-btn active" id="modalOkBtn" type="button" style="padding: 8px 20px;">
+                Close Audit
+            </button>
+        </div>
+    </div>
+
+    <!-- Interactive Studio Logic -->
+    <script>
+        const paneBefore = document.getElementById('paneBefore');
+        const paneAfter = document.getElementById('paneAfter');
+        const btnSideBySide = document.getElementById('btnSideBySide');
+        const btnOnlyBefore = document.getElementById('btnOnlyBefore');
+        const btnOnlyAfter = document.getElementById('btnOnlyAfter');
+
+        const btnDevDesktop = document.getElementById('btnDevDesktop');
+        const btnDevTablet = document.getElementById('btnDevTablet');
+        const btnDevMobile = document.getElementById('btnDevMobile');
+        const containerBefore = document.getElementById('containerBefore');
+        const containerAfter = document.getElementById('containerAfter');
+
+        // Layout modes
+        function setLayoutMode(mode) {
+            [btnSideBySide, btnOnlyBefore, btnOnlyAfter].forEach(b => b.classList.remove('active'));
+            if (mode === 'split') {
+                btnSideBySide.classList.add('active');
+                paneBefore.style.display = 'flex';
+                paneAfter.style.display = 'flex';
+                paneBefore.style.flex = '1';
+                paneAfter.style.flex = '1';
+            } else if (mode === 'before') {
+                btnOnlyBefore.classList.add('active');
+                paneBefore.style.display = 'flex';
+                paneBefore.style.flex = '1';
+                paneAfter.style.display = 'none';
+            } else if (mode === 'after') {
+                btnOnlyAfter.classList.add('active');
+                paneAfter.style.display = 'flex';
+                paneAfter.style.flex = '1';
+                paneBefore.style.display = 'none';
+            }
+        }
+
+        btnSideBySide.addEventListener('click', () => setLayoutMode('split'));
+        btnOnlyBefore.addEventListener('click', () => setLayoutMode('before'));
+        btnOnlyAfter.addEventListener('click', () => setLayoutMode('after'));
+
+        // Device responsive simulator
+        function setDevice(device) {
+            [btnDevDesktop, btnDevTablet, btnDevMobile].forEach(b => b.classList.remove('active'));
+            containerBefore.classList.remove('viewport-mobile', 'viewport-tablet');
+            containerAfter.classList.remove('viewport-mobile', 'viewport-tablet');
+
+            if (device === 'desktop') {
+                btnDevDesktop.classList.add('active');
+            } else if (device === 'tablet') {
+                btnDevTablet.classList.add('active');
+                containerBefore.classList.add('viewport-tablet');
+                containerAfter.classList.add('viewport-tablet');
+            } else if (device === 'mobile') {
+                btnDevMobile.classList.add('active');
+                containerBefore.classList.add('viewport-mobile');
+                containerAfter.classList.add('viewport-mobile');
+            }
+        }
+
+        btnDevDesktop.addEventListener('click', () => setDevice('desktop'));
+        btnDevTablet.addEventListener('click', () => setDevice('tablet'));
+        btnDevMobile.addEventListener('click', () => setDevice('mobile'));
+
+        // Audit Modal
+        const auditModal = document.getElementById('auditModal');
+        const modalBg = document.getElementById('modalBg');
+        const openAuditBtn = document.getElementById('openAuditBtn');
+        const closeAuditBtn = document.getElementById('closeAuditBtn');
+        const modalOkBtn = document.getElementById('modalOkBtn');
+
+        function toggleAudit(show) {
+            auditModal.classList.toggle('active', show);
+            modalBg.classList.toggle('active', show);
+        }
+
+        openAuditBtn.addEventListener('click', () => toggleAudit(true));
+        closeAuditBtn.addEventListener('click', () => toggleAudit(false));
+        modalOkBtn.addEventListener('click', () => toggleAudit(false));
+        modalBg.addEventListener('click', () => toggleAudit(false));
+    </script>
+</body>
+</html>
