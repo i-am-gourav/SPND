@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Daily Roast Cafe & Bakery</title>
+    <style>
+        .comparison-topbar {
+            background-color: #333;
+            color: #fff;
+            padding: 8px 12px;
+            font-size: 14px;
+            margin: -20px -20px 20px -20px;
+            border-bottom: 2px solid #111;
+        }
+        .comparison-topbar a {
+            color: #ffcc00;
+            font-weight: bold;
+            margin-left: 10px;
+        }
+        body {
+            font-family: Arial, sans-serif;
+            margin: 20px;
+            color: #222;
+            background-color: #f9f9f9;
+            line-height: 1.5;
+        }
+        header {
+            border-bottom: 1px solid #ccc;
+            padding-bottom: 10px;
+            margin-bottom: 20px;
+        }
+        nav a {
+            margin-right: 15px;
+            color: #0066cc;
+            text-decoration: underline;
+        }
+        .hero {
+            background-color: #eee;
+            padding: 20px;
+            margin-bottom: 20px;
+        }
+        .features {
+            margin-bottom: 25px;
+        }
+        .feature-item {
+            margin-bottom: 15px;
+            border: 1px solid #ddd;
+            padding: 10px;
+            background: #fff;
+        }
+        .menu-section {
+            margin-bottom: 25px;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            background: #fff;
+            margin-top: 10px;
+        }
+        th, td {
+            border: 1px solid #ccc;
+            padding: 8px;
+            text-align: left;
+        }
+        th {
+            background-color: #e0e0e0;
+        }
+        .reviews {
+            margin-bottom: 25px;
+        }
+        .review-box {
+            border-left: 3px solid #666;
+            padding-left: 10px;
+            margin-bottom: 15px;
+            background: #fff;
+            padding-top: 5px;
+            padding-bottom: 5px;
+        }
+        .info-section {
+            margin-bottom: 25px;
+        }
+        button, input[type="submit"] {
+            background-color: #333;
+            color: white;
+            padding: 8px 12px;
+            border: 1px solid #111;
+            cursor: pointer;
+        }
+        footer {
+            border-top: 1px solid #ccc;
+            padding-top: 15px;
+            margin-top: 30px;
+            font-size: 14px;
+            color: #555;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="comparison-topbar">
+        <span>⚠️ <strong>Baseline Version (Plain HTML/CSS)</strong></span>
+        <a href="after.html">Switch to Redesigned Version (after.html)</a>
+        <a href="index.html">Split Comparison Studio (index.html)</a>
+    </div>
+
+    <header>
+        <h1>The Daily Roast Cafe & Bakery</h1>
+        <nav>
+            <a href="#about">About</a>
+            <a href="#features">Features</a>
+            <a href="#menu">Menu</a>
+            <a href="#reviews">Reviews</a>
+            <a href="#visit">Visit Us</a>
+            <button type="button">Order Online</button>
+        </nav>
+    </header>
+
+    <main>
+        <section class="hero" id="about">
+            <h2>Fresh Coffee & Handcrafted Pastries Every Morning</h2>
+            <p>Welcome to The Daily Roast. We source ethically farmed organic beans and bake fresh European-style breads and pastries from 6:00 AM daily. Whether you need a quick morning espresso or a quiet spot to work, our cafe is your neighborhood sanctuary.</p>
+            <p>
+                <button type="button">View Seasonal Menu</button>
+                <button type="button">Reserve a Table</button>
+            </p>
+        </section>
+
+        <section class="features" id="features">
+            <h2>Why Choose Our Cafe</h2>
+            
+            <div class="feature-item">
+                <h3>Single-Origin Specialty Beans</h3>
+                <p>Small-batch freshly roasted coffee beans sourced directly from certified organic family farms across Ethiopia, Colombia, and Guatemala.</p>
+            </div>
+
+            <div class="feature-item">
+                <h3>Freshly Baked Every Dawn</h3>
+                <p>Authentic sourdough breads, flaky butter croissants, and seasonal fruit tarts baked from scratch with zero artificial preservatives.</p>
+            </div>
+
+            <div class="feature-item">
+                <h3>Work & Community Friendly</h3>
+                <p>Equipped with high-speed fiber Wi-Fi, abundant electrical outlets at every booth, and comfortable ergonomic seating for productive sessions.</p>
+            </div>
+        </section>
+
+        <section class="menu-section" id="menu">
+            <h2>Popular Menu Selections</h2>
+            <p>Hand-crafted beverages and fresh bites prepared to order by our skilled baristas.</p>
+            
+            <table>
+                <thead>
+                    <tr>
+                        <th>Item Name</th>
+                        <th>Category</th>
+                        <th>Description</th>
+                        <th>Price</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>Honey Oat Flat White</td>
+                        <td>Coffee Special</td>
+                        <td>Velvety steamed oat milk, double shot blonde espresso, and wild blossom local honey.</td>
+                        <td>$5.50</td>
+                    </tr>
+                    <tr>
+                        <td>Cold Brew Tonic</td>
+                        <td>Cold Drinks</td>
+                        <td>16-hour slow steeped dark roast over artisan tonic water with fresh orange twist.</td>
+                        <td>$5.25</td>
+                    </tr>
+                    <tr>
+                        <td>Almond Butter Croissant</td>
+                        <td>Fresh Bakery</td>
+                        <td>Double-baked flaky French pastry stuffed with rich almond frangipane cream.</td>
+                        <td>$4.75</td>
+                    </tr>
+                    <tr>
+                        <td>Avocado & Sourdough Tartine</td>
+                        <td>Savory Bites</td>
+                        <td>Toasted country sourdough with smashed avocado, heirloom tomatoes, and microgreens.</td>
+                        <td>$9.50</td>
+                    </tr>
+                </tbody>
+            </table>
+        </section>
+
+        <section class="reviews" id="reviews">
+            <h2>What Our Regulars Say</h2>
+
+            <div class="review-box">
+                <p>"The best flat white in the entire neighborhood. The atmosphere is warm, calm, and perfect for remote work."</p>
+                <p><strong>- Sarah Jenkins</strong> (Architect & Freelancer)</p>
+            </div>
+
+            <div class="review-box">
+                <p>"Their sourdough bread and croissants taste like an authentic Parisian bakery. Outstanding quality every single day."</p>
+                <p><strong>- David Chen</strong> (Food Columnist)</p>
+            </div>
+
+            <div class="review-box">
+                <p>"Friendly staff, ethical coffee sourcing, and delicious healthy food options. It has become my go-to weekend breakfast."</p>
+                <p><strong>- Maria Rodriguez</strong> (Local Resident)</p>
+            </div>
+        </section>
+
+        <section class="info-section" id="visit">
+            <h2>Visit Our Neighborhood Cafe</h2>
+            <p><strong>Address:</strong> 742 Evergreen Street, Historic Downtown Quarter</p>
+            <p><strong>Phone:</strong> (555) 234-8901</p>
+            <p><strong>Email:</strong> hello@thedailyroastcafe.com</p>
+            <p><strong>Opening Hours:</strong> Monday - Friday: 6:30 AM - 6:00 PM | Saturday - Sunday: 7:30 AM - 7:00 PM</p>
+            
+            <h3>Join Our Coffee Club</h3>
+            <p>Sign up to receive weekly roast schedules, tasting invitations, and 10% off your first online order.</p>
+            <form action="#" method="get">
+                <label for="email-input">Email Address: </label>
+                <input type="email" id="email-input" name="email" placeholder="you@example.com" required>
+                <input type="submit" value="Subscribe">
+            </form>
+        </section>
+    </main>
+
+    <footer>
+        <p>&copy; 2026 The Daily Roast Cafe & Bakery. All rights reserved.</p>
+        <p>Built with quality ingredients and community passion.</p>
+    </footer>
+
+</body>
+</html>
